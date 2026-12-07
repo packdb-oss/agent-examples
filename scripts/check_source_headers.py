@@ -1,31 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 PackDB Contributors
-#
 # Licensed under the Apache License, Version 2.0
-"""Fail when a first-party source file does not carry the Apache 2.0 notice.
-
-Adapted from the PackDB OSS checker to include TypeScript sources and pip inputs.
-
-Every tracked file is classified. Rust, TypeScript, Python and shell files -- including an
-extensionless script identified by its shebang -- are source and must open with
-a comment block, after the shebang if there is one, holding both
-
-    Copyright <year>[-<year>] PackDB Contributors
-    Licensed under the Apache License, Version 2.0
-
-in that order; the full Apache boilerplate that follows the second line in
-some files is accepted as is. Any other file type must be declared as
-non-source here: an unclassified type fails, so a new language cannot be
-silently skipped.
-
-A file that must not carry this notice (generated, or third-party with its own
-notice) is listed by exact path in `scripts/source_header_exceptions.txt` as
-`path<TAB>provenance<TAB>reason`. An exception that names an untracked or
-non-source file, or a file that already carries the notice, is stale and fails.
-
-    check_source_headers.py              # self-test, then check the repository
-    check_source_headers.py --self-test  # controls only
-"""
 
 from __future__ import annotations
 
@@ -37,10 +12,8 @@ from pathlib import Path
 CHECKER_VERSION = "2-agent-examples.1"
 EXCEPTIONS = "scripts/source_header_exceptions.txt"
 
-# Comment marker of each source language.
 SOURCE_SUFFIXES = {".ts": "//", ".rs": "//", ".py": "#", ".sh": "#", ".bash": "#"}
 SHEBANG_LANGUAGES = {"python": "#", "python3": "#", "bash": "#", "sh": "#"}
-# Declared non-source: data, configuration, documentation and license texts.
 NON_SOURCE_SUFFIXES = {
     ".in", ".md", ".toml", ".lock", ".yml", ".yaml", ".json", ".jsonl", ".txt", ".sha256",
 }
@@ -48,7 +21,6 @@ NON_SOURCE_NAMES = {"LICENSE", "CODEOWNERS", ".gitignore"}
 
 COPYRIGHT = re.compile(r"Copyright \d{4}(-\d{4})? PackDB Contributors")
 APACHE = re.compile(r'Licensed under the Apache License, Version 2\.0( \(the "License"\);)?')
-# A license statement that is not the Apache one.
 OTHER_LICENSE = re.compile(r"(?i)(SPDX-License-Identifier:|Licensed under|\bLicense:)")
 
 
@@ -68,7 +40,6 @@ def comment_marker(path: str, text: str) -> str | None:
 
 
 def leading_comments(text: str, marker: str) -> list[str]:
-    """The comment text of the block that opens the file, after any shebang."""
     lines = text.splitlines()
     if lines and re.match(r"#!\s*/", lines[0]):
         lines = lines[1:]
@@ -115,7 +86,6 @@ def parse_exceptions(text: str) -> tuple[dict[str, tuple[str, str]], list[str]]:
 
 
 def check(files: dict[str, str], exceptions_text: str) -> tuple[list[str], int]:
-    """Problems for the tracked `files` (path -> text), and how many were source."""
     exceptions, problems = parse_exceptions(exceptions_text)
     examined = 0
     for path in sorted(files):

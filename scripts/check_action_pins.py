@@ -1,18 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 PackDB Contributors
-#
 # Licensed under the Apache License, Version 2.0
-"""Fail when a workflow action pin moves or trails its latest stable release.
-
-Scans this repository's own `.github/workflows`. Every remote action must be
-pinned to a full commit SHA with its exact release on the same line --
-`uses: owner/action@<40-hex> # vX.Y.Z` -- the form Dependabot maintains. The
-live check resolves each pinned tag to its commit and compares the pin with the
-action's latest stable release. An empty scan is a failure, never a pass.
-
-    check_action_pins.py              # live check (reads GITHUB_TOKEN if set)
-    check_action_pins.py --self-test  # offline controls, no network
-"""
 
 import json
 import os

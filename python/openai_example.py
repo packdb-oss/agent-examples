@@ -112,6 +112,7 @@ def request_tool() -> tuple[str, str]:
                 error_type = detail = "invalid_response"
             span.set_attribute("error.type", error_type)
             span.set_status(StatusCode.ERROR)
+            # Provider exceptions can contain response content. Expose only the mapped error.
             raise RuntimeError(f"OpenAI model call failed ({detail}).") from None
 
 
