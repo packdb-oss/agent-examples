@@ -4,20 +4,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SpanStatusCode } from "@opentelemetry/api";
+import { NodeSDK } from "@opentelemetry/sdk-node";
 import {
   InMemorySpanExporter,
-  NodeTracerProvider,
   SimpleSpanProcessor,
-} from "@opentelemetry/sdk-trace-node";
+} from "@opentelemetry/sdk-trace";
 import { runAgent } from "./agent.ts";
 
 test("retry preserves the tool request and records both outcomes", async (t) => {
-  const exporter = new InMemorySpanExporter();
-  const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(exporter)],
+  // NodeSDK records nothing when the caller's environment disables the SDK.
+  const sdkDisabled = process.env.OTEL_SDK_DISABLED;
+  t.after(() => {
+    if (sdkDisabled === undefined) delete process.env.OTEL_SDK_DISABLED;
+    else process.env.OTEL_SDK_DISABLED = sdkDisabled;
   });
-  provider.register();
-  t.after(() => provider.shutdown());
+  delete process.env.OTEL_SDK_DISABLED;
+
+  const exporter = new InMemorySpanExporter();
+  const sdk = new NodeSDK({
+    autoDetectResources: false,
+    logRecordProcessors: [],
+    metricReaders: [],
+    spanProcessors: [new SimpleSpanProcessor({ exporter })],
+  });
+  sdk.start();
+  t.after(() => sdk.shutdown());
 
   const traceId = runAgent();
   const spans = exporter.getFinishedSpans();
