@@ -12,6 +12,14 @@ import {
 import { runAgent } from "./agent.ts";
 
 test("retry preserves the tool request and records both outcomes", async (t) => {
+  // NodeSDK records nothing when the caller's environment disables the SDK.
+  const sdkDisabled = process.env.OTEL_SDK_DISABLED;
+  t.after(() => {
+    if (sdkDisabled === undefined) delete process.env.OTEL_SDK_DISABLED;
+    else process.env.OTEL_SDK_DISABLED = sdkDisabled;
+  });
+  delete process.env.OTEL_SDK_DISABLED;
+
   const exporter = new InMemorySpanExporter();
   const sdk = new NodeSDK({
     autoDetectResources: false,
