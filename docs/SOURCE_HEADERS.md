@@ -1,12 +1,15 @@
-# Source notices
+# Set up a source file
 
-Begin each Python and TypeScript file with the following two lines in the
-language's comment syntax. Preserve existing years when editing a file.
+1. Add these lines with the language's comment prefix. Place them after any
+   shebang. Preserve the year on existing notices.
 
-    Copyright 2026 PackDB Contributors
-    Licensed under the Apache License, Version 2.0
+   ```text
+   Copyright 2026 PackDB Contributors
+   Licensed under the Apache License, Version 2.0
+   ```
 
-A shebang may precede the notice. The checker classifies every tracked file,
-including tests and tooling. Run `python scripts/check_source_headers.py`
-after staging new files. Exceptions require a tracked path, provenance and
-reason in `scripts/source_header_exceptions.txt`.
+2. For generated or third-party source requiring an exception, add its path,
+   provenance and reason to `scripts/source_header_exceptions.txt`, separated
+   by tabs.
+3. Stage new files and run `python scripts/check_source_headers.py` from the
+   repository root.

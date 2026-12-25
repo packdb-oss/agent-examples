@@ -27,6 +27,7 @@ def run_agent(model: Callable[[], tuple[str, str]] = stub_model) -> str:
             "gen_ai.agent.name": "docs_agent",
         },
     ) as parent:
+        # Both attempts belong to one model tool call, so they share its ID.
         tool_name, call_id = model()
         for attempt in (1, 2):
             with tracer.start_as_current_span(

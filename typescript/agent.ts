@@ -27,6 +27,7 @@ export function runAgent(): string {
     },
     (parent) => {
       try {
+        // Both attempts belong to one model tool call, so they share its ID.
         const tool = stubModel();
         for (const attempt of [1, 2]) {
           const child = tracer.startSpan(`execute_tool ${tool.name}`, {

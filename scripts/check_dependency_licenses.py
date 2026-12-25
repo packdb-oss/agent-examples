@@ -1,7 +1,6 @@
 # Copyright 2026 PackDB Contributors
 # Licensed under the Apache License, Version 2.0
 
-"""Check license metadata for the locked examples dependencies."""
 
 import json
 import re

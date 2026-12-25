@@ -1,8 +1,4 @@
 name: oss-action-pin-watch
-# Weekly, read-only check that every workflow action pin still matches the tag
-# it names and is not behind that action's latest stable release. Dependabot
-# proposes the updates; this keeps a signal for a moved tag or a pin that has
-# fallen behind. Not a required check: it gates nothing, it reports.
 on:
   schedule:
     - cron: '41 8 * * 2'
