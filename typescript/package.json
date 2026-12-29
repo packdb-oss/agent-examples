@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",
-    "@opentelemetry/sdk-node": "0.301.0"
+    "@opentelemetry/sdk-node": "0.303.0"
   },
   "devDependencies": {
-    "@opentelemetry/sdk-trace": "3.1.0",
+    "@opentelemetry/sdk-trace": "3.2.0",
     "@types/node": "22.20.8",
     "prettier": "3.10.3",
     "typescript": "7.1.2"
